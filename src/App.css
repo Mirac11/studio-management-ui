@@ -7,7 +7,7 @@ body {
 }
 
 .dashboard {
-  width: min(92%, 960px);
+  width: min(92%, 1080px);
   margin: 40px auto;
 }
 
@@ -57,4 +57,81 @@ body {
   background: #2b1b2e;
   color: #fbf6f1;
   font-weight: 600;
+}
+
+/* ---------- 12. hafta: başlık ve alt bilgi ---------- */
+.toolbar p {
+  margin: 0;
+  color: #e4572e;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.toolbar h1 { margin: 4px 0 24px; }
+
+.app-footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #eee3dc;
+  color: #6b5a6e;
+  font-size: 0.9rem;
+}
+
+/* ---------- 12. hafta: menü solda, içerik sağda ---------- */
+.panel-layout { display: flex; gap: 24px; }
+
+.panel-body { flex: 1; min-width: 0; }
+
+.sidebar {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.sidebar a {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #2b1b2e;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+  background: #2b1b2e;
+  color: #fbf6f1;
+}
+
+@media (max-width: 700px) {
+  .panel-layout { flex-direction: column; }
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- Tasarım kararı: salon renkleri ----------
+   Sorun: Salon sütunu düz metin olduğu için yönetici
+   aynı salondaki dersleri hızlıca gruplayamıyordu.
+   Çözüm: Her salona sabit bir renk etiketi. */
+.room-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #eee3dc;
+}
+
+.room-1 { background: #fde2d8; color: #a33a1a; }
+.room-2 { background: #f3e8c9; color: #7a5a0c; }
+.room-3 { background: #dcebe2; color: #2e6b47; }
+
+.empty-state {
+  padding: 16px;
+  border-radius: 12px;
+  background: white;
+  color: #6b5a6e;
 }
