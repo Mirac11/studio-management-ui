@@ -2,28 +2,28 @@
 // Bütün isimler örnektir, gerçek kişi bilgisi değildir.
 
 export const studio = {
-  name: "Nabız Dans Akademi",
-  contact: "Alsancak, İzmir · iletisim@nabizdans.example",
+  name: "Tını Müzik Stüdyosu",
+  contact: "Kadıköy, İstanbul · iletisim@tinimuzik.example",
 };
 
-// Fiziksel salonlar (mekân). Ders türü değildir.
-export const rooms = ["Ayna Salonu", "Ahşap Salon", "Teras Salonu"];
+// Fiziksel odalar (mekân). Ders türü değildir.
+export const rooms = ["Piyano Odası", "Davul Odası", "Prova Salonu"];
 
 export const members = [
   "Ada", "Can", "Ela", "Mina",
   "Ali", "Ege", "Su", "Arda",
-  "Nil", "Lara", "Kerem", "Ekin",
-  "Selin"
+  "Nil", "Kerem", "Selin"
 ];
 
-export const trainers = ["Defne", "Burak", "Zeynep", "Onur"];
+export const trainers = ["Aslı", "Mert", "Kaan", "İrem", "Deniz"];
 
-// Örnek bir günün oturumları: saat + ders türü + salon + eğitmen.
+// Örnek bir günün dersleri: saat + ders türü + oda + eğitmen.
 export const sessions = [
-  { id: 1, time: "10.00", lesson: "Bale (Başlangıç)", room: "Ahşap Salon", trainer: "Zeynep" },
-  { id: 2, time: "12.30", lesson: "Zumba", room: "Teras Salonu", trainer: "Onur" },
-  { id: 3, time: "17.00", lesson: "Hip Hop", room: "Ayna Salonu", trainer: "Burak" },
-  { id: 4, time: "18.30", lesson: "Salsa", room: "Ayna Salonu", trainer: "Defne" },
-  { id: 5, time: "19.00", lesson: "Çağdaş Dans", room: "Ahşap Salon", trainer: "Zeynep" },
-  { id: 6, time: "20.30", lesson: "Tango", room: "Teras Salonu", trainer: "Defne" }
+  { id: 1, time: "10.00", lesson: "Piyano (Başlangıç)", room: "Piyano Odası", trainer: "Aslı" },
+  { id: 2, time: "11.30", lesson: "Klasik Gitar", room: "Prova Salonu", trainer: "Mert" },
+  { id: 3, time: "14.00", lesson: "Davul", room: "Davul Odası", trainer: "Kaan" },
+  { id: 4, time: "15.30", lesson: "Şan", room: "Piyano Odası", trainer: "İrem" },
+  { id: 5, time: "17.00", lesson: "Bağlama", room: "Prova Salonu", trainer: "Deniz" },
+  { id: 6, time: "18.30", lesson: "Elektro Gitar", room: "Davul Odası", trainer: "Mert" },
+  { id: 7, time: "20.00", lesson: "Grup Provası", room: "Prova Salonu", trainer: "Kaan" }
 ];

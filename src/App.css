@@ -2,136 +2,284 @@
 body {
   margin: 0;
   font-family: system-ui, sans-serif;
-  background: #fbf6f1;
-  color: #2b1b2e;
+  background: #f3f4fa;
+  color: #1c1f3a;
 }
 
 .dashboard {
-  width: min(92%, 1080px);
-  margin: 40px auto;
+  width: min(94%, 1120px);
+  margin: 28px auto;
+}
+
+h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 36px 0 14px;
+  font-size: 1.3rem;
+}
+
+h2 small {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #e6e2fb;
+  color: #4535b8;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 /* ---------- Faz 1: özet kartları (Flexbox) ---------- */
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
 }
 
 .stats article {
-  flex: 1 1 150px;
-  padding: 16px;
-  border-radius: 12px;
+  flex: 1 1 100px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 16px;
   background: white;
-  border-top: 4px solid #e4572e;
-  box-shadow: 0 1px 3px rgb(43 27 46 / 8%);
+  box-shadow: 0 1px 3px rgb(28 31 58 / 8%);
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
-.stats strong { font-size: 2rem; }
+.stats article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(28 31 58 / 12%);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  font-size: 1.5rem;
+}
+
+/* Her kartın simge zemini farklı, oda renkleriyle aynı aile */
+.stats article:nth-child(1) .stat-icon { background: #e6e2fb; }
+.stats article:nth-child(2) .stat-icon { background: #fdeccb; }
+.stats article:nth-child(3) .stat-icon { background: #d4f0ec; }
+
+.stats strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+}
 
 .stats p {
   margin: 4px 0 0;
-  color: #6b5a6e;
+  color: #6a6f93;
 }
 
 /* ---------- Ek uygulama: ders programı tablosu ---------- */
 .schedule { overflow-x: auto; }
 
-.schedule h2 { margin: 32px 0 12px; }
-
 .schedule table {
   width: 100%;
   border-collapse: collapse;
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgb(28 31 58 / 8%);
 }
 
 .schedule th, .schedule td {
-  padding: 12px;
-  border-bottom: 1px solid #eee3dc;
+  padding: 13px 18px;
+  border-bottom: 1px solid #eceef6;
   text-align: left;
 }
 
+.schedule tbody tr:last-child td { border-bottom: none; }
+
+.schedule tbody tr:hover { background: #f8f8fd; }
+
 .schedule th {
-  background: #2b1b2e;
-  color: #fbf6f1;
-  font-weight: 600;
+  background: #f6f7fc;
+  color: #6a6f93;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
-/* ---------- 12. hafta: başlık ve alt bilgi ---------- */
+.schedule td:first-child {
+  width: 70px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule td:nth-child(2) { font-weight: 600; }
+
+/* ---------- 12. hafta: başlık ve alt bilgi ----------
+   Başlıktaki beş ince çizgi nota kâğıdındaki porteyi andırır. */
+.toolbar {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 26px 28px;
+  border-radius: 20px;
+  color: white;
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 17px, rgb(255 255 255 / 9%) 17px 18px) 0 18px / 100% 90px no-repeat,
+    linear-gradient(120deg, #1c1f3a, #4535b8);
+  overflow: hidden;
+}
+
+.toolbar::after {
+  content: "♫";
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 5.5rem;
+  color: rgb(245 184 65 / 85%);
+}
+
 .toolbar p {
   margin: 0;
-  color: #e4572e;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  color: #f5b841;
+  font-weight: 700;
+  letter-spacing: 0.03em;
 }
 
-.toolbar h1 { margin: 4px 0 24px; }
+.toolbar h1 {
+  margin: 6px 0 10px;
+  font-size: 2.1rem;
+}
+
+.today {
+  color: #c9c4f5;
+  font-size: 0.95rem;
+}
 
 .app-footer {
   margin-top: 40px;
   padding-top: 16px;
-  border-top: 1px solid #eee3dc;
-  color: #6b5a6e;
+  border-top: 1px solid #e4e6f2;
+  color: #6a6f93;
   font-size: 0.9rem;
 }
 
 /* ---------- 12. hafta: menü solda, içerik sağda ---------- */
-.panel-layout { display: flex; gap: 24px; }
+.panel-layout { display: flex; gap: 28px; }
 
 .panel-body { flex: 1; min-width: 0; }
 
 .sidebar {
+  position: sticky;
+  top: 28px;
   display: flex;
-  gap: 12px;
+  gap: 4px;
   flex-direction: column;
-  min-width: 160px;
+  min-width: 190px;
+  align-self: flex-start;
+  padding: 18px 12px;
+  border-radius: 20px;
+  background: #1c1f3a;
 }
+
+.brand {
+  margin: 0 0 14px;
+  padding: 0 14px;
+  color: white;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.brand span { color: #f5b841; }
 
 .sidebar a {
   padding: 10px 14px;
   border-radius: 10px;
-  color: #2b1b2e;
+  color: #c4c7e0;
   text-decoration: none;
   font-weight: 500;
 }
 
 .sidebar a:hover,
 .sidebar a:focus-visible {
-  background: #2b1b2e;
-  color: #fbf6f1;
+  background: #f5b841;
+  color: #1c1f3a;
 }
 
-@media (max-width: 700px) {
+/* Menüden tıklanan bölüme kayarak gidilir */
+html { scroll-behavior: smooth; }
+
+@media (max-width: 760px) {
   .panel-layout { flex-direction: column; }
   .sidebar {
+    position: static;
     flex-direction: row;
     flex-wrap: wrap;
+    align-items: center;
+    align-self: stretch;
   }
+  .brand { margin: 0 8px 0 0; }
+  .toolbar::after { display: none; }
 }
 
-/* ---------- Tasarım kararı: salon renkleri ----------
-   Sorun: Salon sütunu düz metin olduğu için yönetici
-   aynı salondaki dersleri hızlıca gruplayamıyordu.
-   Çözüm: Her salona sabit bir renk etiketi. */
+/* ---------- Tasarım kararı: oda renkleri ----------
+   Sorun: Oda sütunu düz metin olduğu için yönetici
+   aynı odadaki dersleri hızlıca gruplayamıyordu.
+   Çözüm: Her odaya sabit bir renk etiketi. */
 .room-badge {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   white-space: nowrap;
-  background: #eee3dc;
+  background: #e4e6f2;
 }
 
-.room-1 { background: #fde2d8; color: #a33a1a; }
-.room-2 { background: #f3e8c9; color: #7a5a0c; }
-.room-3 { background: #dcebe2; color: #2e6b47; }
+.room-1 { background: #e6e2fb; color: #4535b8; }
+.room-2 { background: #fdeccb; color: #8a5a00; }
+.room-3 { background: #d4f0ec; color: #12675d; }
+
+/* ---------- Oda kullanımı: her odadaki ders sayısı ---------- */
+.room-usage {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 20px;
+  list-style: none;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 1px 3px rgb(28 31 58 / 8%);
+}
+
+.room-usage li {
+  display: grid;
+  grid-template-columns: 130px 1fr 60px;
+  align-items: center;
+  gap: 14px;
+}
+
+.room-usage strong { text-align: right; }
+
+.bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #eceef6;
+  overflow: hidden;
+}
+
+/* Çubuğun rengi etiketin yazı rengiyle aynı */
+.bar-fill { height: 100%; }
+.bar-fill.room-1 { background: #4535b8; }
+.bar-fill.room-2 { background: #d99a1e; }
+.bar-fill.room-3 { background: #12675d; }
 
 .empty-state {
   padding: 16px;
-  border-radius: 12px;
+  border-radius: 16px;
   background: white;
-  color: #6b5a6e;
+  color: #6a6f93;
 }

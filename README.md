@@ -1,4 +1,4 @@
-# Nabız Dans Akademi Yönetim Paneli
+# Tını Müzik Stüdyosu Yönetim Paneli
 
 - Hazırlayan: Miraç Türkoğlu
 - Ders: BPR215 İnternet Programcılığı I
@@ -6,11 +6,11 @@
 
 ## Salonlar ve dersler
 
-- Ayna Salonu: Hip Hop, Salsa
-- Ahşap Salon: Bale, Çağdaş Dans
-- Teras Salonu: Zumba, Tango
+- Piyano Odası: Piyano, Şan
+- Davul Odası: Davul, Elektro Gitar
+- Prova Salonu: Klasik Gitar, Bağlama, Grup Provası
 
-Nabız Dans Akademi'nin yöneticisi bu panelde stüdyonun salon, üye ve eğitmen sayısını ve günün ders programını tek ekranda görür. İlerleyen aşamalarda üyelerin aidatları, eğitmen atamaları ve eğitmen ücretleri de aynı panelden takip edilecektir.
+Tını Müzik Stüdyosu'nun yöneticisi bu panelde stüdyonun oda, üye ve eğitmen sayısını, günün ders programını ve her odada bugün kaç ders olduğunu tek ekranda görür. İlerleyen aşamalarda üyelerin aidatları, eğitmen atamaları ve eğitmen ücretleri de aynı panelden takip edilecektir.
 
 ## Teknik bilgiler
 
@@ -30,21 +30,30 @@ Nabız Dans Akademi'nin yöneticisi bu panelde stüdyonun salon, üye ve eğitme
 
 | Dosya | Görevi |
 |---|---|
-| `src/data/studioData.js` | Mock veri: stüdyo adı, salonlar, üyeler, eğitmenler, ders oturumları |
+| `src/data/studioData.js` | Mock veri: stüdyo adı, odalar, üyeler, eğitmenler, dersler |
 | `src/App.jsx` | Yalnızca parçaları birleştirir: `DashboardLayout` içinde `HomePage` |
 | `src/layouts/DashboardLayout.jsx` | Ortak iskelet: `Sidebar`, `Toolbar`, `<main>{children}</main>`, `AppFooter` |
-| `src/pages/HomePage.jsx` | Ana sayfanın içeriği: üç `StatCard` ve ders programı |
-| `src/components/StatCard.jsx` | `label` ve `value` prop'larıyla tek özet kartı |
-| `src/components/ScheduleTable.jsx` | `rows` prop'undaki oturumları `map` ile tablo satırına çevirir |
-| `src/components/Toolbar.jsx` | Stüdyo adı ve panel başlığı |
-| `src/components/Sidebar.jsx` | `#overview` ve `#program` bölümlerine giden menü |
+| `src/pages/HomePage.jsx` | Ana sayfanın içeriği: üç `StatCard`, ders programı ve oda kullanımı |
+| `src/components/StatCard.jsx` | `label`, `value` ve `icon` prop'larıyla tek özet kartı |
+| `src/components/ScheduleTable.jsx` | `rows` prop'undaki dersleri `map` ile tablo satırına çevirir |
+| `src/components/RoomUsage.jsx` | Her oda için bugünkü ders sayısını `filter` ile sayar, çubukla gösterir |
+| `src/utils/roomClass.js` | Odaya göre renk class'ı (`room-1/2/3`) veren ortak fonksiyon |
+| `src/components/Toolbar.jsx` | Stüdyo adı, panel başlığı ve bugünün tarihi |
+| `src/components/Sidebar.jsx` | `#overview`, `#program` ve `#rooms` bölümlerine giden menü |
 | `src/components/AppFooter.jsx` | Alt bilgi |
 | `src/App.css` | Bütün görünüm kuralları |
+| `ekran-goruntuleri/` | Tasarım kararının önce/sonra ekranları |
 
 Veri akışı örneği: `studioData.js` üyeleri tutar → `HomePage` `members.length` ile sayıyı hesaplar → `StatCard` `value` olarak gösterir.
 
 ## Tasarım kararı (12. hafta)
 
-Kullanıcı ders programına bakarken aynı salondaki dersleri ayırt etmekte zorlanıyordu; salon sütunu düz metindi. `ScheduleTable.jsx` dosyasında salon adını renkli bir etikete (`room-badge`) çevirdim ve `App.css` dosyasında her salona sabit bir renk verdim (Ayna: mercan, Ahşap: hardal, Teras: yeşil). Sonucu önce/sonra ekranlarını aynı pencere genişliğinde karşılaştırarak doğruladım: Ayna Salonu'ndaki iki ders (Hip Hop ve Salsa) artık aynı renkle tek bakışta ayırt ediliyor.
+Kullanıcı ders programına bakarken aynı odadaki dersleri ayırt etmekte zorlanıyordu; oda sütunu düz metindi. `ScheduleTable.jsx` dosyasında oda adını renkli bir etikete (`room-badge`) çevirdim (class'ı `src/utils/roomClass.js` verir) ve `App.css` dosyasında her odaya sabit bir renk verdim (Piyano: mor, Davul: hardal, Prova: turkuaz). Sonucu önce/sonra ekranlarını aynı pencere genişliğinde (1280 px) karşılaştırarak doğruladım: Prova Salonu'ndaki üç ders (Klasik Gitar, Bağlama ve Grup Provası) artık aynı renkle tek bakışta ayırt ediliyor.
+
+| Önce | Sonra |
+|---|---|
+| ![Oda sütunu düz metin](ekran-goruntuleri/oda-renkleri-once.jpg) | ![Oda sütunu renkli etiket](ekran-goruntuleri/oda-renkleri-sonra.jpg) |
+
+Aynı renkler "Oda Kullanımı" bölümündeki çubuklarda da kullanılır; böylece tablodaki etiket ile çubuk birbirine bağlanır.
 
 Ek olarak ders listesi boş olduğunda tablo yerine "Bugün için planlanmış ders yok." metni gösterilir.
