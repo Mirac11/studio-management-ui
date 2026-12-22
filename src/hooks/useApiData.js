@@ -1,0 +1,22 @@
+import { useCallback, useEffect, useState } from 'react';
+
+// Bir sayfanın API'den veri okumasını yükleniyor / hata / veri durumlarıyla yönetir.
+// load: servis fonksiyonunu çağıran ve Promise döndüren fonksiyon (useCallback ile sabitlenmeli).
+// reload(): bir ekleme/silme sonrası listeyi API'den yeniden okur.
+export function useApiData(load) {
+  const [state, setState] = useState({ data: null, loading: true, error: '' });
+  const [version, setVersion] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    load().then(
+      (data) => active && setState({ data, loading: false, error: '' }),
+      (error) => active && setState({ data: null, loading: false, error: error.message }),
+    );
+    // Sayfa kapanırsa veya parametre değişirse eski yanıt ekrana yazılmaz.
+    return () => { active = false; };
+  }, [load, version]);
+
+  const reload = useCallback(() => setVersion((v) => v + 1), []);
+  return { ...state, reload };
+}
