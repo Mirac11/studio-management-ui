@@ -1,9 +1,7 @@
-import { rooms } from '../data/studioData.js';
-
-// Tasarım kararı: her odanın kendi rengi var.
-// Odanın rooms dizisindeki sırasına göre room-1, room-2, room-3 class'ı verilir.
+// Tasarım kararı: her salonun kendi rengi var.
+// Renk salonun kimliğinden gelir: 1 mor, 2 hardal, 3 turkuaz; yeni salonlar bu üç rengi sırayla kullanır.
 // Hem ders programı tablosu hem oda kullanımı bu fonksiyonu kullanır.
-export function roomClass(room) {
-  const index = rooms.indexOf(room);
-  return index === -1 ? 'room-badge' : `room-badge room-${index + 1}`;
+export function roomClass(roomId) {
+  if (!roomId) return 'room-badge';
+  return `room-badge room-${((roomId - 1) % 3) + 1}`;
 }
